@@ -1,6 +1,6 @@
 {
   "name": "pebble-xoce-ui",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "author": "Xef",
   "description": "Small shared drawing helpers and phone settings styles for XOCE Pebble apps.",
   "main": "src/js/settings-style.js",
@@ -10,6 +10,8 @@
     "settings-style.js",
     "pebble-xoce-ui.h",
     "metrics.h",
+    "motion-clock.h",
+    "native-type.h",
     "src",
     "include",
     "README.md",
@@ -22,7 +24,7 @@
     "release:prepare": "python3 scripts/github-release.py prepare",
     "release:publish": "python3 scripts/github-release.py publish",
     "test:release": "python3 -m unittest discover -s tests -p \"test_*release*.py\"",
-    "test:workflow": "python3 -m unittest discover -s tests -p \"test_*workflow.py\"",
+    "test:workflow": "python3 -m unittest discover -s tests -p test_development_workflow.py",
     "check:docs": "python3 scripts/check-docs.py",
     "release:package": "python3 scripts/package-release.py",
     "test:native": "python3 scripts/test-native.py",
@@ -33,7 +35,8 @@
     "projectType": "package",
     "sdkVersion": "3",
     "targetPlatforms": [
-      "emery"
+      "emery",
+      "gabbro"
     ],
     "resources": {
       "media": []

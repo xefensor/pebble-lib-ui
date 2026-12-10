@@ -2,6 +2,17 @@
 
 #include <pebble.h>
 #include "metrics.h"
+#include "native-type.h"
+
+/* Measurement and drawing select the same unscaled public system font. */
+GSize xoce_ui_native_measure(const char *text,unsigned size,XoceUiTypeRole role,
+                            bool modern,int width);
+void xoce_ui_native_draw(GContext *ctx,const char *text,unsigned size,XoceUiTypeRole role,
+                         bool modern,GRect bounds,GColor color,GTextAlignment align,
+                         GTextOverflowMode overflow);
+typedef struct { GRect label,clock; int height; } XoceUiHeaderLayout;
+XoceUiHeaderLayout xoce_ui_native_header_layout(const char *clock,unsigned size,bool modern,
+                                               int width,int inset,int minimum_height);
 
 typedef enum {
   XOCE_ICON_NONE, XOCE_ICON_EDIT, XOCE_ICON_PAUSE, XOCE_ICON_PLAY,
@@ -26,6 +37,14 @@ GRect xoce_ui_fit_image(GRect box, int width, int height);
 /* Positive displacement, toward the content; caller chooses its x sign. */
 int xoce_ui_press_offset(uint32_t elapsed_ms);
 GPoint xoce_ui_action_anchor(GRect bar, unsigned button);
+/* Apps may place rectangular menus/headers inside the round screen without
+ * clipping any corner. The host keeps ownership of its layers and input. */
+GRect xoce_ui_safe_viewport(GRect bounds, bool round);
+/* Intersect a rectangle with the widest safe chord across its complete height.
+ * surface always describes the physical display, including during Peek. */
+GRect xoce_ui_circle_band(GRect surface, GRect box, int inset);
+XoceUiHeaderLayout xoce_ui_round_header_layout(GRect surface, int content_right,
+                                               unsigned size, bool modern);
 void xoce_ui_draw_header(GContext *ctx, int content_width,
                          const char *title, const char *clock,
                          GColor ink, GColor divider,

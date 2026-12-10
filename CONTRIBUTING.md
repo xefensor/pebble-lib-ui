@@ -1,7 +1,6 @@
 # Developing XOCE Pebble UI
 
-Follow the [shared XOCE contributor conventions](https://github.com/xefensor/xoce/blob/main/docs/contributor-conventions.md)
-alongside the library-specific boundaries below.
+Follow the [XOCE contributor conventions](https://github.com/xefensor/xoce/blob/main/docs/contributor-conventions.md). Project-specific commands and exceptions are below.
 
 ## Select the development environment
 
@@ -23,7 +22,7 @@ with `npm ci --ignore-scripts` after selecting the runtimes.
 
 Use Node 22, Python 3.12 and a C99 compiler (`cc`, or set `CC`). Portable tests do not need a
 phone, watch or Pebble SDK. For native SDK builds install [Pebble SDK
-4.33.1](https://developer.repebble.com/sdk/) and make `pebble` available on PATH. This
+4.44](https://developer.repebble.com/sdk/) and make `pebble` available on PATH. This
 repository builds independently from its own committed dependencies.
 
 ```sh
@@ -61,24 +60,19 @@ needs explicit scope.
 
 [History index](docs/history/index.md).
 
-## Optional consumer pin audit
-
-`python3 scripts/check-consumers.py` audits the five sibling app checkouts
-(Timer, Dashboard, Dynamic, Halftone and Open Activity). Each must already have
-its dependencies installed with `npm ci --ignore-scripts`. To check only selected
-apps, pass their checkout paths:
-
-```sh
-python3 scripts/check-consumers.py ../pebble-app-timer ../halftone-watchface
-```
-
-The audit verifies each app's own `vendor/UI.json` checksums, archive package
-identity, dependency/lockfile and installed source/SDK bytes. Different consumer
-versions and archives are allowed. The JSON report in `build/qa/consumer-pins.json`
-separately records whether each package's version and sources match this library
-checkout, including `src/`, `include/` and root `.js`/`.h`/`.c` exports. A newer
-embedded 0.1.3 snapshot does not validate the standalone 0.1.1
-release. Font hashes and cross-consumer equality are informational. The audit
-does not build an app or establish runtime, emulator, visual or device behavior.
-It is not required for building, testing, packaging or releasing this library;
+`python3 scripts/check-consumers.py` is an optional workspace audit that expects the four
+sibling apps. It is not part of building, testing, packaging or releasing this library;
 standalone checkouts need no sibling repositories.
+
+
+## Pinned native build checks
+
+The native CI job uses Node/Python version files, `requirements-release.txt`,
+`.github/sdk-lock.json` and the SDK npm lock to build every declared platform.
+It downloads verified SDK 4.44 and matching Linux x86_64 toolchain archives into
+ignored `.build-tools/`. It does not log in, upload, publish or deploy.
+`python scripts/bootstrap-sdk.py --verify-only /path/to/SDKs/4.44` checks an
+existing installation without changing it. A new isolated installation needs
+a local venv with `requirements-release.txt` and its `bin` directory on PATH;
+set `XDG_DATA_HOME` to this checkout's `.build-tools/data` for subsequent builds.
+Historical root `dist.zip` files and released versions remain unchanged.

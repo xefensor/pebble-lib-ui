@@ -1,0 +1,2 @@
+d42e3987058ed2ae05ca2dc471c2ee7c84b660c7f97640d7bad25cb9018711b9  pebble-xoce-ui-0.1.4-sdk.zip
+f8446afad214fc6d16851ed665977ceba10a7b25f0a0e1f499c2bacb580683aa  pebble-xoce-ui-0.1.4.tgz
